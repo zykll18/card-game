@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card duel against the Ashen Warlock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fx-layer" aria-hidden="true"></div>
+
+<!-- Title screen -->
+<section id="screen-title" class="screen">
+  <div class="title-card">
+    <div class="title-flame" aria-hidden="true"></div>
+    <h1>EMBERFALL<br><span>DUELS</span></h1>
+    <p class="tagline">A card duel against Vex, the Ashen Warlock.<br>
+      Spend mana, summon creatures, break the guard wall —<br>
+      first hero to zero life crumbles into ash.</p>
+    <div class="difficulty-row">
+      <button data-difficulty="casual" class="diff">Casual<small>Vex starts at 24 life</small></button>
+      <button data-difficulty="standard" class="diff primary">Standard<small>30 life each, a fair duel</small></button>
+      <button data-difficulty="brutal" class="diff">Brutal<small>Vex starts at 36 life</small></button>
+    </div>
+    <div class="howto">
+      <div><strong>Play</strong> Click a glowing card in your hand. Spells that need a
+        target light up who they can hit.</div>
+      <div><strong>Attack</strong> Click a creature ringed in gold, then click Vex or an
+        enemy creature. <em>Guard</em> creatures must be attacked first.</div>
+      <div><strong>Keywords</strong> Rush attacks at once · Aegis blocks one hit ·
+        Drain heals your hero · Ember scorches Vex when it dies.</div>
+      <div><strong>Keys</strong> 1–9 pick a card or attacker · Space ends the turn ·
+        Esc cancels.</div>
+    </div>
+  </div>
+</section>
+
+<!-- The table -->
+<section id="screen-game" class="screen" hidden>
+  <div id="table">
+    <div id="foe-zone"></div>
+    <div id="center-strip">
+      <div id="turn-banner">Turn 1 — your move</div>
+      <div id="combat-log" aria-live="polite"></div>
+      <div class="strip-buttons">
+        <button id="concede" class="ghost">Concede</button>
+        <button id="end-turn" class="primary">End Turn ⏎</button>
+      </div>
+    </div>
+    <div id="you-zone"></div>
+  </div>
+</section>
+
+<!-- Win / loss verdict -->
+<section id="screen-over" class="screen" hidden>
+  <div class="title-card verdict-card">
+    <div class="title-flame" aria-hidden="true"></div>
+    <h1 id="verdict-title" class="verdict won">VICTORY</h1>
+    <p id="verdict-text" class="tagline"></p>
+    <div class="difficulty-row">
+      <button id="rematch" class="diff primary">Rematch<small>Shuffle up and duel again</small></button>
+      <button id="to-title" class="diff">Title<small>Change difficulty</small></button>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
